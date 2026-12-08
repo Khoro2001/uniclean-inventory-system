@@ -1,0 +1,4 @@
+</main>
+<c:if test="${not empty me}"><footer>UniClean · cleaning inventory and issuance</footer></c:if>
+</body>
+</html>

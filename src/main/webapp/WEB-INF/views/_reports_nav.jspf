@@ -1,0 +1,8 @@
+<div class="tabs">
+  <a href="${ctx}/reports/inventory" class="${fn:endsWith(here, '/inventory') ? 'on' : ''}">Inventory</a>
+  <a href="${ctx}/reports/low-stock" class="${fn:endsWith(here, '/low-stock') ? 'on' : ''}">Low stock</a>
+  <c:if test="${me.role == 'SUPERVISOR'}">
+    <a href="${ctx}/reports/history" class="${fn:endsWith(here, '/history') ? 'on' : ''}">Issuance history</a>
+    <a href="${ctx}/reports/usage" class="${fn:endsWith(here, '/usage') ? 'on' : ''}">Material usage</a>
+  </c:if>
+</div>

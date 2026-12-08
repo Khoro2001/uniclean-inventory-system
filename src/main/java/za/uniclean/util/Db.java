@@ -1,0 +1,54 @@
+package za.uniclean.util;
+
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
+import java.net.URI;
+import java.sql.Connection;
+import java.sql.SQLException;
+
+/** Pooled PostgreSQL connections. Settings come from environment variables. */
+public final class Db {
+    private static HikariDataSource pool;
+
+    private Db() {}
+
+    public static synchronized void start() {
+        if (pool != null) return;
+        HikariConfig cfg = new HikariConfig();
+        String databaseUrl = System.getenv("DATABASE_URL"); // e.g. postgres://user:pass@host:5432/db (Render, Heroku)
+        if (databaseUrl != null && !databaseUrl.isBlank()) {
+            URI u = URI.create(databaseUrl);
+            String[] auth = u.getUserInfo().split(":", 2);
+            int port = u.getPort() == -1 ? 5432 : u.getPort();
+            cfg.setJdbcUrl("jdbc:postgresql://" + u.getHost() + ":" + port + u.getPath());
+            cfg.setUsername(auth[0]);
+            cfg.setPassword(auth.length > 1 ? auth[1] : "");
+        } else {
+            cfg.setJdbcUrl(env("DB_URL", "jdbc:postgresql://localhost:5432/uniclean"));
+            cfg.setUsername(env("DB_USER", "postgres"));
+            cfg.setPassword(env("DB_PASSWORD", "postgres"));
+        }
+        cfg.setMaximumPoolSize(Integer.parseInt(env("DB_POOL_SIZE", "10")));
+        cfg.setPoolName("uniclean");
+        pool = new HikariDataSource(cfg);
+    }
+
+    public static Connection get() throws SQLException {
+        if (pool == null) start();
+        return pool.getConnection();
+    }
+
+    public static synchronized void stop() {
+        if (pool != null) {
+            pool.close();
+            pool = null;
+        }
+    }
+
+    static String env(String key, String fallback) {
+        String v = System.getenv(key);
+        if (v == null || v.isBlank()) v = System.getProperty(key);
+        return v == null || v.isBlank() ? fallback : v;
+    }
+}
