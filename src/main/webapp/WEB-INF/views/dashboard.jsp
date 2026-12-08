@@ -38,7 +38,7 @@
     <table class="table compact">
       <tbody>
       <c:forEach var="r" items="${recent}">
-        <tr><td>${r.issuedAt.short}</td><td>${fn:escapeXml(r.material)}</td><td class="num">${r.quantity}</td><td>${fn:escapeXml(r.cleaner)}<small>${fn:escapeXml(r.department)}</small></td></tr>
+        <tr><td>${r.issuedAt.brief}</td><td>${fn:escapeXml(r.material)}</td><td class="num">${r.quantity}</td><td>${fn:escapeXml(r.cleaner)}<small>${fn:escapeXml(r.department)}</small></td></tr>
       </c:forEach>
       </tbody>
     </table>

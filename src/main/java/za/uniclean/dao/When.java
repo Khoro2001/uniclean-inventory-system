@@ -7,7 +7,7 @@ import java.util.Locale;
 
 /**
  * A moment from the database, shown in the store's time zone (APP_TIMEZONE, default Africa/Johannesburg).
- * Pages use ${row.issuedAt} (full), ${row.issuedAt.date} or ${row.issuedAt.short}.
+ * Pages use ${row.issuedAt} (full), ${row.issuedAt.date} or ${row.issuedAt.brief}.
  */
 public final class When implements Comparable<When> {
     static final ZoneId ZONE = ZoneId.of(System.getenv().getOrDefault("APP_TIMEZONE", "Africa/Johannesburg"));
@@ -23,7 +23,7 @@ public final class When implements Comparable<When> {
 
     public String getFull() { return FULL.format(instant.atZone(ZONE)); }
     public String getDate() { return DATE.format(instant.atZone(ZONE)); }
-    public String getShort() { return SHORT.format(instant.atZone(ZONE)); }
+    public String getBrief() { return SHORT.format(instant.atZone(ZONE)); }
     public Instant getInstant() { return instant; }
 
     @Override

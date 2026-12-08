@@ -58,4 +58,4 @@ jobs:
           git diff --cached --quiet || (git commit -m "Update screenshots [skip ci]" && git pull --rebase && git push)
       - name: App log
         if: always()
-        run: tail -n 120 jetty.log || true
+        run: grep -n -m 5 -A 8 -E "JasperException|PWC|Unable to compile|An error occurred" jetty.log || true; tail -n 60 jetty.log || true
