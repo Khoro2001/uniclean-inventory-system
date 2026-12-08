@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniClean · Cleaning store inventory and issuance</title>
+<meta name="description" content="UniClean: a Java web app for a university cleaning store. Stock in, issues to cleaners, low-stock alerts, reports and CSV import.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --teal:#0f766e; --ink:#10231f; --muted:#5d706b; --line:#dbe5e2; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; color:var(--ink); }
+  body { margin:0; background:#f4f7f6; }
+  header { background:linear-gradient(160deg,#134e4a,#0f766e 60%,#14b8a6); color:#fff; padding:56px 24px 120px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:clamp(32px,5vw,52px); margin:0 0 12px; letter-spacing:-.02em; }
+  header p { font-size:18px; max-width:700px; color:#ccfbf1; line-height:1.5; }
+  .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .btn { display:inline-block; padding:12px 18px; border-radius:10px; background:#fff; color:var(--teal); font-weight:700; text-decoration:none; }
+  .btn.ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); }
+  .hero-shot { margin-top:-90px; }
+  img { width:100%; display:block; border-radius:14px; border:1px solid var(--line); box-shadow:0 20px 50px rgba(16,35,31,.15); background:#fff; }
+  section { padding:40px 24px; }
+  h2 { font-size:26px; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+  figure { margin:0; }
+  figcaption { margin-top:10px; color:var(--muted); font-size:14px; line-height:1.5; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .fact { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .fact b { display:block; font-size:24px; color:var(--teal); }
+  .fact span { color:var(--muted); font-size:14px; }
+  .phone { max-width:300px; }
+  footer { text-align:center; color:var(--muted); padding:30px; font-size:14px; }
+  code { background:#e6f0ed; padding:2px 6px; border-radius:6px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>UniClean</h1>
+  <p>A Java web application that runs a university's cleaning store: deliveries in, materials out to cleaners, stock that can never be oversold, low-stock alerts, CSV import, and reports that download as spreadsheets.</p>
+  <div class="btns">
+    <a class="btn" href="https://render.com/deploy?repo=https://github.com/Khoro2001/uniclean-inventory-system">Deploy your own copy on Render</a>
+    <a class="btn ghost" href="https://github.com/Khoro2001/uniclean-inventory-system">Source code</a>
+  </div>
+</div></header>
+<div class="wrap hero-shot" style="padding:0 24px"><img src="images/dashboard.png" alt="UniClean dashboard with low-stock alerts and a chart of units issued"></div>
+
+<section><div class="wrap facts">
+  <div class="fact"><b>0 oversells</b><span>12 parallel issues on 5 items in stock: exactly 5 succeed</span></div>
+  <div class="fact"><b>2 roles</b><span>Storekeepers run the store; supervisors also see the history and usage reports and manage users</span></div>
+  <div class="fact"><b>4 reports</b><span>Inventory, low stock, issuance history and material usage, each as CSV</span></div>
+  <div class="fact"><b>43 checks</b><span>Unit, database and end-to-end tests on every push</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Screens</h2>
+  <div class="grid">
+    <figure><img src="images/issue-refused.png" alt="Issue form refusing an issue larger than the stock" loading="lazy"><figcaption><b>Issuing.</b> The server refuses to issue more than is on the shelf, and nothing changes when it refuses.</figcaption></figure>
+    <figure><img src="images/materials.png" alt="Materials list with stock status" loading="lazy"><figcaption><b>Materials.</b> Stock status, reorder levels and 30-day usage. Stock changes only through receiving and issuing.</figcaption></figure>
+    <figure><img src="images/usage-report.png" alt="Material usage report" loading="lazy"><figcaption><b>Material usage.</b> Units issued by material and by department for any period, with a 30-day rate.</figcaption></figure>
+    <figure><img src="images/inventory-report.png" alt="Inventory report" loading="lazy"><figcaption><b>Inventory report.</b> What to reorder, with a suggested order quantity and the supplier's number.</figcaption></figure>
+    <figure><img src="images/import.png" alt="CSV import page" loading="lazy"><figcaption><b>Import.</b> Load materials, suppliers or cleaners from a CSV file; problem rows are listed instead of stopping the import.</figcaption></figure>
+    <figure><img src="images/login.png" alt="Sign-in page" loading="lazy"><figcaption><b>Sign in.</b> PBKDF2-hashed passwords, CSRF tokens on every form and one filter for every role check.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>On a phone</h2>
+  <img class="phone" src="images/mobile-dashboard.png" alt="The dashboard on a phone" loading="lazy">
+</div></section>
+
+<section><div class="wrap">
+  <h2>Built with</h2>
+  <p>Java 21, Jakarta Servlets and JSP (Jakarta EE 10), PostgreSQL with HikariCP, Maven, Jetty and Tomcat, Docker, JUnit 5 and GitHub Actions. The screenshots on this page are taken from the running app by the CI pipeline on every push.</p>
+  <p>Sample accounts: <code>supervisor / Supervisor123</code> and <code>storekeeper / Storekeeper123</code>.</p>
+</div></section>
+<footer>Murendeni Mulaudzi · <a href="https://khoro2001.github.io/murendeni-mulaudzi/">Portfolio</a></footer>
+</body>
+</html>
