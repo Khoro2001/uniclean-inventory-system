@@ -9,7 +9,7 @@
       <td><strong>${fn:escapeXml(s.name)}</strong><small>${fn:escapeXml(s.address)}</small></td>
       <td>${fn:escapeXml(s.contactPerson)}<small>${fn:escapeXml(s.phone)} ${fn:escapeXml(s.email)}</small></td>
       <td class="num">${s.materials}</td>
-      <td><c:choose><c:when test="${empty s.lastDelivery}">—</c:when><c:otherwise><fmt:formatDate value="${s.lastDelivery}" pattern="dd MMM yyyy"/></c:otherwise></c:choose></td>
+      <td><c:choose><c:when test="${empty s.lastDelivery}">—</c:when><c:otherwise>${s.lastDelivery.date}</c:otherwise></c:choose></td>
       <td class="actions">
         <a href="${ctx}/suppliers/edit?id=${s.id}">Edit</a>
         <c:if test="${me.role == 'SUPERVISOR'}">

@@ -34,7 +34,11 @@ public final class Sql {
             List<Map<String, Object>> rows = new ArrayList<>();
             while (rs.next()) {
                 Map<String, Object> row = new LinkedHashMap<>();
-                for (int i = 1; i <= md.getColumnCount(); i++) row.put(camel(md.getColumnLabel(i)), rs.getObject(i));
+                for (int i = 1; i <= md.getColumnCount(); i++) {
+                    Object v = rs.getObject(i);
+                    if (v instanceof java.sql.Timestamp ts) v = new When(ts.toInstant());
+                    row.put(camel(md.getColumnLabel(i)), v);
+                }
                 rows.add(row);
             }
             return rows;

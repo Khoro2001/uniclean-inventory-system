@@ -73,6 +73,13 @@ for path in ["/dashboard", "/materials", "/materials?status=low", "/materials/ed
     status, body, _ = get(sup, path)
     check(f"GET {path} -> 200", status == 200 and "Exception" not in body and "Something went wrong" not in body, f"{status} {body}")
 
+# Display: readable dates, spaces kept between values, UTF-8 text
+_, page, _ = get(sup, "/issuances")
+check("dates are formatted for people", re.search(r"\d\d [A-Z][a-z]{2} 20\d\d \d\d:\d\d", page) and not re.search(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d", page), page)
+_, page, _ = get(sup, "/issuances/new")
+check("spaces between values are kept", re.search(r"\(\d+ bottle", page), page)
+check("text is UTF-8", "UniClean · cleaning" in page, page[-400:])
+
 status, body, headers = get(sup, "/reports/history?format=csv")
 check("history report downloads as CSV", status == 200 and "text/csv" in headers.get("Content-Type", "") and "Material" in body, body)
 status, body, _ = get(sup, "/import?template=materials")

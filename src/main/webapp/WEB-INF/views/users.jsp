@@ -16,7 +16,7 @@
         </form>
       </td>
       <td class="num">${u.issues}</td>
-      <td><fmt:formatDate value="${u.createdAt}" pattern="dd MMM yyyy"/></td>
+      <td>${u.createdAt.date}</td>
       <td class="actions">
         <c:if test="${u.id != me.id}">
           <form method="post" action="${ctx}/users/toggle">${csrfField}<input type="hidden" name="id" value="${u.id}"><button class="link ${u.active ? 'danger' : ''}">${u.active ? 'Deactivate' : 'Reactivate'}</button></form>

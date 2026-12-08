@@ -16,7 +16,7 @@
   <tbody>
   <c:forEach var="r" items="${rows}">
     <tr>
-      <td><fmt:formatDate value="${r.issuedAt}" pattern="dd MMM yyyy HH:mm"/></td>
+      <td>${r.issuedAt.full}</td>
       <td>${fn:escapeXml(r.material)}<small>${fn:escapeXml(r.notes)}</small></td>
       <td class="num">${r.quantity} ${fn:escapeXml(r.unit)}</td>
       <td>${fn:escapeXml(r.cleaner)}<small>${fn:escapeXml(r.employeeNo)}</small></td>

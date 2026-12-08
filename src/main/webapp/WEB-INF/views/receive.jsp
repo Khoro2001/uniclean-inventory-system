@@ -21,7 +21,7 @@
     <table class="table compact">
       <tbody>
       <c:forEach var="r" items="${receipts}">
-        <tr><td><fmt:formatDate value="${r.receivedAt}" pattern="dd MMM yyyy"/></td><td class="num">+${r.quantity}</td><td>${fn:escapeXml(r.supplier)}<small>${fn:escapeXml(r.reference)}</small></td><td>${fn:escapeXml(r.receivedBy)}</td></tr>
+        <tr><td>${r.receivedAt.date}</td><td class="num">+${r.quantity}</td><td>${fn:escapeXml(r.supplier)}<small>${fn:escapeXml(r.reference)}</small></td><td>${fn:escapeXml(r.receivedBy)}</td></tr>
       </c:forEach>
       <c:if test="${empty receipts}"><tr><td class="muted">No deliveries recorded yet.</td></tr></c:if>
       </tbody>

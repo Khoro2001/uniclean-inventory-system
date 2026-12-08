@@ -9,7 +9,7 @@
       <td><strong>${fn:escapeXml(c.fullName)}</strong><small>${fn:escapeXml(c.employeeNo)} ${fn:escapeXml(c.phone)}</small></td>
       <td>${fn:escapeXml(c.department)}</td>
       <td class="num">${c.issues30d}</td>
-      <td><c:choose><c:when test="${empty c.lastIssue}">—</c:when><c:otherwise><fmt:formatDate value="${c.lastIssue}" pattern="dd MMM yyyy"/></c:otherwise></c:choose></td>
+      <td><c:choose><c:when test="${empty c.lastIssue}">—</c:when><c:otherwise>${c.lastIssue.date}</c:otherwise></c:choose></td>
       <td class="actions">
         <a href="${ctx}/cleaners/edit?id=${c.id}">Edit</a>
         <form method="post" action="${ctx}/cleaners/toggle">${csrfField}<input type="hidden" name="id" value="${c.id}"><button class="link">${c.active ? 'Deactivate' : 'Reactivate'}</button></form>

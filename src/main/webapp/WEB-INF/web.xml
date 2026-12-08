@@ -18,8 +18,8 @@
   <jsp-config>
     <jsp-property-group>
       <url-pattern>*.jsp</url-pattern>
+      <url-pattern>*.jspf</url-pattern>
       <page-encoding>UTF-8</page-encoding>
-      <trim-directive-whitespaces>true</trim-directive-whitespaces>
     </jsp-property-group>
   </jsp-config>
   <error-page>
