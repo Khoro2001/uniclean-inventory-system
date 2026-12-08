@@ -48,7 +48,7 @@ def upload(op, path, fields, filename, content, token):
 
 
 def check(name, cond, detail=""):
-    print(("PASS " if cond else "FAIL ") + name + ("" if cond else f"  -> {detail[:300]}"))
+    print(("PASS " if cond else "FAIL ") + name + ("" if cond else f"  -> {detail[-600:]}"))
     if not cond:
         failures.append(name)
 
@@ -85,13 +85,11 @@ stock = int(re.search(r'value="10" data-stock="(\d+)"', page).group(1))
 status, body = post(sup, "/issuances/new", {"materialId": 10, "cleanerId": 1, "quantity": stock + 5}, token)
 check("cannot issue more than is in stock", f"Only {stock} " in body and "you tried to issue" in body, body)
 status, body = post(sup, "/issuances/new", {"materialId": 1, "cleanerId": 1, "quantity": 2, "notes": "smoke test"}, token)
-_, page, _ = get(sup, "/issuances/new")
-check("a valid issue is recorded and stock goes down", "Issued 2 bottle of Floor detergent 5 L" in page, page)
+check("a valid issue is recorded and stock goes down", "Issued 2 bottle of Floor detergent 5 L" in body, body)
 
 # Receiving
 status, body = post(sup, "/materials/receive", {"id": 10, "quantity": 12, "reference": "GRN-SMOKE"}, token)
-_, page, _ = get(sup, "/materials")
-check("receiving stock adds to the shelf", "12 received into stock" in page, page)
+check("receiving stock adds to the shelf", "12 received into stock" in body, body)
 
 # Validation keeps what was typed
 status, body = post(sup, "/suppliers/edit", {"name": "Bad Phone Co", "contactPerson": "X", "phone": "call me"}, token)
