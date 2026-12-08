@@ -6,7 +6,10 @@ failures = []
 
 
 class NoRaise(urllib.request.HTTPErrorProcessor):
+    """Follows redirects as usual, but returns 4xx/5xx responses instead of raising."""
     def http_response(self, request, response):
+        if 300 <= response.status < 400:
+            return super().http_response(request, response)
         return response
     https_response = http_response
 
