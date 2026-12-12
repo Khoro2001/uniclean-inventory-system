@@ -7,7 +7,9 @@ COPY src src
 RUN mvn -B -q package -DskipTests
 
 FROM tomcat:10.1-jre21
-RUN rm -rf /usr/local/tomcat/webapps/*
+# Turn off Tomcat's shutdown port (8005) so hosts that scan for open ports (Render) only find the app on 8080.
+RUN rm -rf /usr/local/tomcat/webapps/* \
+ && sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml
 COPY --from=build /src/target/uniclean.war /usr/local/tomcat/webapps/ROOT.war
 EXPOSE 8080
 CMD ["catalina.sh", "run"]
