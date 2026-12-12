@@ -31,6 +31,8 @@ public final class Db {
         }
         cfg.setMaximumPoolSize(Integer.parseInt(env("DB_POOL_SIZE", "10")));
         cfg.setPoolName("uniclean");
+        cfg.setInitializationFailTimeout(-1); // create the pool even if the database is not up yet
+        cfg.setConnectionTimeout(10_000);
         pool = new HikariDataSource(cfg);
     }
 
