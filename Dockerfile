@@ -12,4 +12,5 @@ RUN rm -rf /usr/local/tomcat/webapps/* \
  && sed -i 's/port="8005"/port="-1"/' /usr/local/tomcat/conf/server.xml
 COPY --from=build /src/target/uniclean.war /usr/local/tomcat/webapps/ROOT.war
 EXPOSE 8080
-CMD ["catalina.sh", "run"]
+# Listen on the port the host asks for (Render sets PORT), 8080 otherwise.
+CMD ["sh", "-c", "sed -i \"s/port=\\\"8080\\\"/port=\\\"${PORT:-8080}\\\"/\" /usr/local/tomcat/conf/server.xml && exec catalina.sh run"]
