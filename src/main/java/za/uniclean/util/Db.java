@@ -33,6 +33,7 @@ public final class Db {
             cfg.setPassword(env("DB_PASSWORD", "postgres"));
         }
         cfg.setMaximumPoolSize(Integer.parseInt(env("DB_POOL_SIZE", "10")));
+        cfg.setDriverClassName("org.postgresql.Driver"); // Tomcat does not register drivers inside WEB-INF/lib on its own
         cfg.setPoolName("uniclean");
         cfg.setInitializationFailTimeout(-1); // create the pool even if the database is not up yet
         cfg.setConnectionTimeout(10_000);
