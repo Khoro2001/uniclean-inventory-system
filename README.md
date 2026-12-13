@@ -2,6 +2,8 @@
 
 **A Java web application that runs a university's cleaning store: deliveries come in from suppliers, materials are issued to cleaners, stock can never be oversold, low stock is flagged before it runs out, and supervisors get four reports they can download as spreadsheets.**
 
+**Live app:** https://uniclean.onrender.com/ (sign in as `supervisor` / `Supervisor123` or `storekeeper` / `Storekeeper123`; the free plan sleeps when idle, so the first visit can take about a minute).
+
 It started as a four-person university group project, with authentication, CRUD and business-logic modules built separately. This version brings them together into one application, fills the gaps, and is tested end to end on every push.
 
 🔗 **Project page with screenshots:** https://khoro2001.github.io/uniclean-inventory-system/
