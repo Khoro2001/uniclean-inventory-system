@@ -20,7 +20,6 @@ public class AppListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent event) {
-        Db.start();
         try (Connection c = waitForDatabase()) {
             Sql.script(c, resource("/db/schema.sql"));
             boolean empty;
@@ -49,17 +48,18 @@ public class AppListener implements ServletContextListener {
             }
         } catch (Exception e) {
             System.err.println("UniClean could not prepare the database: " + e);
+            e.printStackTrace();
             throw new IllegalStateException("UniClean could not prepare the database: " + e.getMessage(), e);
         }
     }
 
     /** A hosted database can still be starting when the app starts, so keep trying for up to two minutes. */
-    private static Connection waitForDatabase() throws java.sql.SQLException, InterruptedException {
+    private static Connection waitForDatabase() throws Exception {
         long giveUpAt = System.currentTimeMillis() + 120_000;
         while (true) {
             try {
                 return Db.get();
-            } catch (java.sql.SQLException e) {
+            } catch (java.sql.SQLException | RuntimeException e) {
                 if (System.currentTimeMillis() > giveUpAt) throw e;
                 System.out.println("Waiting for the database: " + e.getMessage());
                 Thread.sleep(5_000);

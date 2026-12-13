@@ -18,12 +18,15 @@ public final class Db {
         HikariConfig cfg = new HikariConfig();
         String databaseUrl = System.getenv("DATABASE_URL"); // e.g. postgres://user:pass@host:5432/db (Render, Heroku)
         if (databaseUrl != null && !databaseUrl.isBlank()) {
-            URI u = URI.create(databaseUrl);
-            String[] auth = u.getUserInfo().split(":", 2);
+            // postgres://user:pass@host[:port]/db[?params] or postgresql://... (Render, Heroku, Railway)
+            URI u = URI.create(databaseUrl.trim());
+            String userInfo = u.getRawUserInfo() == null ? "" : u.getRawUserInfo();
+            String[] auth = userInfo.split(":", 2);
             int port = u.getPort() == -1 ? 5432 : u.getPort();
-            cfg.setJdbcUrl("jdbc:postgresql://" + u.getHost() + ":" + port + u.getPath());
-            cfg.setUsername(auth[0]);
-            cfg.setPassword(auth.length > 1 ? auth[1] : "");
+            String query = u.getRawQuery() == null ? "" : "?" + u.getRawQuery();
+            cfg.setJdbcUrl("jdbc:postgresql://" + u.getHost() + ":" + port + u.getRawPath() + query);
+            cfg.setUsername(decode(auth[0]));
+            cfg.setPassword(auth.length > 1 ? decode(auth[1]) : "");
         } else {
             cfg.setJdbcUrl(env("DB_URL", "jdbc:postgresql://localhost:5432/uniclean"));
             cfg.setUsername(env("DB_USER", "postgres"));
@@ -46,6 +49,10 @@ public final class Db {
             pool.close();
             pool = null;
         }
+    }
+
+    private static String decode(String s) {
+        return java.net.URLDecoder.decode(s, java.nio.charset.StandardCharsets.UTF_8);
     }
 
     static String env(String key, String fallback) {
